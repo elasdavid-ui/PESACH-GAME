@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הגדה של פסח 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#F5C842;--navy:#1a2a6c;--red:#e63946;--green:#2d6a4f;--purple:#6d3a9c;--bg:#fdf3e3;--sand:#e9c46a}
+body{font-family:'Heebo',sans-serif;background:var(--bg);min-height:100vh;direction:rtl;overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1rem;position:relative;z-index:1}
+.screen.on{display:flex}
+.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floater{position:absolute;animation:float linear infinite;opacity:.45}
+@keyframes float{from{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:.45}90%{opacity:.45}to{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+#s-intro{background:linear-gradient(180deg,#1a0a5e,#2d1b8e 50%,#c0392b 80%,#e67e22)}
+.intro-card{background:rgba(255,255,255,.13);border:3px solid var(--gold);border-radius:24px;padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;animation:fadeUp .7s ease}
+.intro-card h1{font-family:'Fredoka One',cursive;font-size:48px;color:var(--gold);line-height:1.1;margin:.5rem 0}
+.intro-card .sub{font-size:20px;color:#fff;font-weight:700}
+.intro-card p{color:rgba(255,255,255,.85);font-size:15px;margin-top:1rem;line-height:1.7}
+.btn-gold{margin-top:1.6rem;background:var(--gold);color:var(--navy);border:none;padding:15px 44px;font-size:21px;font-weight:900;font-family:'Heebo',sans-serif;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(245,200,66,.5);transition:transform .2s}
+.btn-gold:hover{transform:scale(1.06)}
+#s-menu{background:var(--bg)}
+.menu-title{font-family:'Fredoka One',cursive;font-size:34px;color:var(--navy);margin-bottom:1.6rem}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:520px;width:100%}
+.mcard{background:#fff;border:3px solid transparent;border-radius:20px;padding:1.4rem 1rem;cursor:pointer;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.07);transition:all .22s}
+.mcard:hover{transform:translateY(-4px);box-shadow:0 8px 26px rgba(0,0,0,.13)}
+.mcard .mico{font-size:42px;display:block;margin-bottom:.4rem}
+.mcard .mtitle{font-weight:900;font-size:16px;color:var(--navy)}
+.mcard .mdesc{font-size:13px;color:#777;margin-top:.3rem}
+.tts-badge{margin-top:1.2rem;background:#fff;border-radius:14px;padding:.75rem 1.2rem;max-width:520px;width:100%;box-shadow:0 2px 10px rgba(0,0,0,.07);font-size:13px;display:flex;align-items:center;gap:.7rem}
+.tts-dot{width:10px;height:10px;border-radius:50%;background:#2d6a4f;flex-shrink:0;box-shadow:0 0 6px #2d6a4f}
+#s-content{background:var(--bg);justify-content:flex-start;padding-top:1rem}
+.content-wrap{width:100%;max-width:620px}
+.top-bar{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:16px;padding:.9rem 1.1rem;margin-bottom:1.2rem;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.back-btn{background:#f0f0f0;border:none;border-radius:10px;padding:7px 13px;font-size:17px;cursor:pointer;flex-shrink:0}
+.ctitle{font-family:'Fredoka One',cursive;font-size:24px;color:var(--navy);flex:1}
+.cico{font-size:34px;flex-shrink:0}
+.scard{background:#fff;border-radius:18px;padding:1.4rem;margin-bottom:.9rem;box-shadow:0 2px 12px rgba(0,0,0,.07);border-right:6px solid var(--gold);animation:slideIn .35s ease}
+.scard h3{font-size:19px;font-weight:900;color:var(--navy);margin-bottom:.7rem}
+.scard .big-ico{font-size:52px;text-align:center;display:block;margin:.3rem 0 .9rem}
+.scard p{font-size:15px;color:#333;line-height:1.8}
+.spk{margin-top:.9rem;border:none;border-radius:11px;padding:9px 18px;font-size:14px;font-family:'Heebo',sans-serif;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .2s;color:#fff}
+.spk.idle{background:var(--navy)}.spk.idle:hover{background:#2d3e9c}
+.spk.loading{background:#aaa;cursor:wait}
+.spk.playing{background:var(--red)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;width:100%}
+.pcard{background:#fff;border-radius:15px;padding:1.1rem .9rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);cursor:pointer;transition:all .22s;border:2px solid transparent}
+.pcard:hover{transform:scale(1.04);border-color:var(--red)}
+.pcard.open{background:#fff5f5;border-color:var(--red)}
+.pcard .pnum{font-size:11px;background:var(--red);color:#fff;border-radius:20px;padding:2px 8px;display:inline-block;margin-bottom:.3rem;font-weight:700}
+.pcard .pico{font-size:38px;display:block;margin:.2rem 0}
+.pcard .pname{font-weight:900;font-size:15px;color:var(--navy)}
+.pcard .pdesc{font-size:12px;color:#666;margin-top:.3rem;display:none;line-height:1.5}
+.pcard.open .pdesc{display:block}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;width:100%}
+.sitem{background:#fff;border-radius:14px;padding:1rem .7rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);cursor:pointer;transition:all .22s;border:2px solid transparent}
+.sitem:hover{transform:scale(1.05)}
+.sitem .sico{font-size:36px;display:block;margin-bottom:.35rem}
+.sitem .sname{font-weight:900;font-size:13px;color:var(--navy)}
+.qbox{background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.1);width:100%;animation:slideIn .35s ease}
+.qscore{font-size:14px;color:#999;text-align:center;margin-bottom:.6rem}
+.qpbar{height:8px;background:#eee;border-radius:4px;margin-bottom:1rem;overflow:hidden}
+.qpfill{height:100%;background:linear-gradient(90deg,var(--navy),#48cae4);border-radius:4px;transition:width .4s}
+.qico{font-size:50px;text-align:center;display:block;margin-bottom:.8rem}
+.qqtext{font-size:19px;font-weight:900;color:var(--navy);text-align:center;line-height:1.5;margin-bottom:1.2rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt{background:#f5f5f5;border:2px solid #e0e0e0;border-radius:13px;padding:.9rem .8rem;font-size:15px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all .2s;color:#333;text-align:center}
+.opt:hover:not(.dis){background:#e8f0ff;border-color:var(--navy);color:var(--navy)}
+.opt.right{background:#d4edda;border-color:var(--green);color:var(--green)}
+.opt.wrong{background:#fde8e8;border-color:var(--red);color:var(--red)}
+.opt.dis{cursor:default}
+.fb{text-align:center;margin-top:1rem;font-size:18px;font-weight:900;border-radius:11px;padding:.9rem;display:none}
+.fb.show{display:block;animation:popIn .3s ease}
+.fb.good{background:#d4edda;color:var(--green)}.fb.bad{background:#fde8e8;color:var(--red)}
+.next-btn{width:100%;margin-top:.9rem;background:var(--navy);color:#fff;border:none;border-radius:13px;padding:13px;font-size:17px;font-weight:900;font-family:'Heebo',sans-serif;cursor:pointer;display:none}
+.next-btn.show{display:block;animation:popIn .3s ease}
+.songbox{background:#fff;border-radius:20px;padding:1.8rem;box-shadow:0 4px 20px rgba(0,0,0,.1);width:100%;text-align:center}
+.song-tabs{display:flex;gap:.6rem;justify-content:center;margin-bottom:1.1rem;flex-wrap:wrap}
+.song-tab{padding:7px 15px;border-radius:20px;border:2px solid #ddd;background:#fff;font-family:'Heebo',sans-serif;font-weight:700;cursor:pointer;font-size:13px;transition:all .2s}
+.song-tab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.song-title{font-family:'Fredoka One',cursive;font-size:26px;color:var(--purple);margin-bottom:.9rem}
+.song-lyrics{background:#f9f0ff;border-radius:13px;padding:1.3rem;font-size:19px;font-weight:700;color:var(--navy);line-height:2.1;text-align:center;border-right:5px solid var(--purple);margin-bottom:.9rem;white-space:pre-line}
+.song-desc{font-size:14px;color:#777;margin-bottom:1rem}
+.song-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.clap-btn{padding:11px 22px;border:none;border-radius:13px;background:var(--sand);color:var(--navy);font-size:16px;font-weight:900;font-family:'Heebo',sans-serif;cursor:pointer}
+.clap-btn.clapping{animation:clapAnim .28s ease}
+.hunt-area{position:relative;width:100%;height:400px;background:linear-gradient(135deg,#f5e6c8,#e8d5a0);border-radius:18px;overflow:hidden;border:3px solid var(--sand);margin-bottom:1rem}
+.hunt-obj{position:absolute;font-size:40px;cursor:pointer;transition:transform .18s;user-select:none}
+.hunt-obj:hover{transform:scale(1.2)}
+.hunt-msg{text-align:center;font-size:20px;font-weight:900;color:var(--green);display:none;animation:popIn .4s ease;padding:.8rem}
+.hunt-msg.show{display:block}
+.hunt-score{text-align:center;font-size:18px;font-weight:900;color:var(--navy);margin-bottom:.7rem}
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1.5rem}
+.popup-overlay.open{display:flex}
+.popup-box{background:#fff;border-radius:22px;padding:2rem;max-width:380px;width:100%;text-align:center;animation:popIn .3s ease;position:relative}
+.popup-close{position:absolute;top:.9rem;left:.9rem;background:#f0f0f0;border:none;border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer}
+.popup-ico{font-size:60px;display:block;margin-bottom:.8rem}
+.popup-box h3{font-size:22px;font-weight:900;color:var(--navy);margin-bottom:.7rem}
+.popup-box p{font-size:15px;color:#444;line-height:1.7}
+.hint{font-size:13px;color:#aaa;text-align:center;margin-bottom:.7rem}
+.reset-btn{display:block;width:100%;background:var(--navy);color:#fff;border:none;border-radius:13px;padding:12px;font-size:16px;font-weight:900;font-family:'Heebo',sans-serif;cursor:pointer;margin-top:.9rem}
+@keyframes fadeUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slideIn{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes popIn{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes clapAnim{0%{transform:scale(1)}50%{transform:scale(1.3) rotate(-5deg)}100%{transform:scale(1)}}
+@keyframes sparkle{0%{transform:scale(0);opacity:1}100%{transform:scale(2.2) rotate(200deg);opacity:0}}
+.sparkle-el{position:fixed;pointer-events:none;font-size:26px;animation:sparkle .65s ease forwards;z-index:999}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="floaters" id="floaters"></div>
+
+<div class="screen on" id="s-intro">
+  <div class="intro-card">
+    <div style="font-size:64px">🕍</div>
+    <h1>הגדה של פסח</h1>
+    <div class="sub">משחק לילדים 🎉</div>
+    <p>למד על יציאת מצרים, עשר המכות, קערת הסדר ועוד — עם שירים, חידות ומשחקים כיפיים!</p>
+    <button class="btn-gold" onclick="go('s-menu')">▶ בוא נתחיל!</button>
+  </div>
+</div>
+
+<div class="screen" id="s-menu">
+  <div class="menu-title">🌟 בחר פעילות 🌟</div>
+  <div class="menu-grid">
+    <div class="mcard" style="border-color:#e63946" onclick="openSec('story')"><span class="mico">📜</span><div class="mtitle">סיפור יציאת מצרים</div><div class="mdesc">מה קרה לעם ישראל?</div></div>
+    <div class="mcard" style="border-color:#2d6a4f" onclick="openSec('plagues')"><span class="mico">🐸</span><div class="mtitle">עשר המכות</div><div class="mdesc">לחץ וגלה כל מכה</div></div>
+    <div class="mcard" style="border-color:#6d3a9c" onclick="openSec('seder')"><span class="mico">🍽️</span><div class="mtitle">קערת הסדר</div><div class="mdesc">מה יש בסדר פסח?</div></div>
+    <div class="mcard" style="border-color:#f4a261" onclick="openSec('quiz')"><span class="mico">🧠</span><div class="mtitle">חידון פסח</div><div class="mdesc">בדוק את הידע שלך!</div></div>
+    <div class="mcard" style="border-color:#48cae4" onclick="openSec('song')"><span class="mico">🎵</span><div class="mtitle">שירי פסח</div><div class="mdesc">שיר יחד!</div></div>
+    <div class="mcard" style="border-color:#F5C842" onclick="openSec('hunt')"><span class="mico">🫓</span><div class="mtitle">מצוד האפיקומן</div><div class="mdesc">מצא את המצה!</div></div>
+  </div>
+  <div class="tts-badge">
+    <div class="tts-dot"></div>
+    <span><strong style="display:block;font-size:14px;color:#1a2a6c">🔊 קול עברי ישראלי — Google WaveNet</strong>קול אנושי טבעי מ-Google Cloud TTS</span>
+  </div>
+</div>
+
+<div class="screen" id="s-content">
+  <div class="content-wrap">
+    <div class="top-bar">
+      <button class="back-btn" onclick="go('s-menu')">◀ חזרה</button>
+      <div class="ctitle" id="ctitle"></div>
+      <span class="cico" id="cico"></span>
+    </div>
+    <div id="cbody"></div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="sederPop">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePop('sederPop')">✕</button>
+    <span class="popup-ico" id="spIco"></span>
+    <h3 id="spTitle"></h3>
+    <p id="spDesc"></p>
+    <button class="spk idle" id="spBtn" style="margin:1rem auto 0" onclick="speak(window._sederSpeak,'spBtn')">🔊 שמע הסבר</button>
+  </div>
+</div>
+
+<script>
+const GKEY = 'AIzaSyCLIv9-pdW2cwjkUwoEUIQdtP7b3WePAi4';
+const GURL = 'https://texttospeech.googleapis.com/v1/text:synthesize?key=' + GKEY;
+const VOICE = {languageCode:'he-IL', name:'he-IL-Wavenet-A', ssmlGender:'FEMALE'};
+let curAudio = null, curBtn = null;
+const cache = {};
+
+function setBtnState(btn, s) {
+  if (!btn) return;
+  btn.className = 'spk ' + s;
+  btn.textContent = s==='idle' ? '🔊 האזן' : s==='loading' ? '⏳ טוען...' : '⏹ עצור';
+}
+
+function stopAudio() {
+  if (curAudio) { curAudio.pause(); curAudio.src=''; curAudio=null; }
+  setBtnState(curBtn, 'idle');
+  curBtn = null;
+}
+
+async function speak(text, btnId) {
+  const btn = btnId ? document.getElementById(btnId) : null;
+  if (curBtn && curBtn === btn) { stopAudio(); return; }
+  stopAudio();
+  if (!text) return;
+  curBtn = btn;
+  setBtnState(btn, 'loading');
+  try {
+    let b64 = cache[text];
+    if (!b64) {
+      const res = await fetch(GURL, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          input:{text},
+          voice: VOICE,
+          audioConfig:{audioEncoding:'MP3', speakingRate:0.92, pitch:0}
+        })
+      });
+      if (!res.ok) { setBtnState(btn,'idle'); curBtn=null; return; }
+      b64 = (await res.json()).audioContent;
+      cache[text] = b64;
+    }
+    const audio = new Audio('data:audio/mp3;base64,'+b64);
+    curAudio = audio;
+    setBtnState(btn, 'playing');
+    audio.onended = () => { setBtnState(btn,'idle'); if(curBtn===btn) curBtn=null; curAudio=null; };
+    audio.onerror = () => { setBtnState(btn,'idle'); if(curBtn===btn) curBtn=null; curAudio=null; };
+    audio.play();
+  } catch(e) { setBtnState(btn,'idle'); curBtn=null; }
+}
+
+function tone(f,d,t='sine'){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function yay(){tone(523,.12);setTimeout(()=>tone(659,.12),130);setTimeout(()=>tone(784,.25),260)}
+function boo(){tone(280,.28,'sawtooth')}
+function doClap(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),b=c.createBuffer(1,c.sampleRate*.08,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.5,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.08);s.start()}catch(e){}}
+function blip(n){tone(440+n*40,.16)}
+function sparkle(x,y,e){for(let i=0;i<3;i++){const el=document.createElement('div');el.className='sparkle-el';el.textContent=e||'✨';el.style.left=(x+(Math.random()-.5)*60)+'px';el.style.top=(y+(Math.random()-.5)*60)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),800)}}
+
+(()=>{const items=['🌟','✡️','🍷','🎵','🌸','✨','🕍','🍞','🐸','🫓'],c=document.getElementById('floaters');for(let i=0;i<14;i++){const el=document.createElement('div');el.className='floater';el.textContent=items[i%items.length];el.style.left=Math.random()*100+'%';el.style.animationDuration=(7+Math.random()*10)+'s';el.style.animationDelay=(Math.random()*9)+'s';el.style.fontSize=(22+Math.random()*18)+'px';c.appendChild(el)}})();
+
+function go(id){stopAudio();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on')}
+function openSec(sec){go('s-content');const T={story:'סיפור יציאת מצרים',plagues:'עשר המכות',seder:'קערת הסדר',quiz:'חידון פסח',song:'שירי פסח',hunt:'מצוד האפיקומן'},I={story:'📜',plagues:'🐸',seder:'🍽️',quiz:'🧠',song:'🎵',hunt:'🫓'};document.getElementById('ctitle').textContent=T[sec];document.getElementById('cico').textContent=I[sec];document.getElementById('cbody').innerHTML='';({story:rStory,plagues:rPlagues,seder:rSeder,quiz:rQuiz,song:rSong,hunt:rHunt})[sec](document.getElementById('cbody'))}
+function closePop(id){stopAudio();document.getElementById(id).classList.remove('open')}
+
+const STORY = [
+  {t:'עבדות במצרים', ico:'😢',
+   p:'לפני הרבה מאוד שנים, עם ישראל היה עבד במצרים. פרעה, מלך מצרים, הכריח את היהודים לבנות ערים ענקיות. העבודה הייתה קשה מאוד, בשמש הלוהטת, ללא מנוחה.',
+   s:'לִפְנֵי הַרְבֵּה מְאוֹד שָׁנִים, עַם יִשְׂרָאֵל הָיָה עֶבֶד בְּמִצְרַיִם. פַּרְעֹה, מֶלֶךְ מִצְרַיִם, הִכְרִיחַ אֶת הַיְּהוּדִים לִבְנוֹת עָרִים עֲנָקִיּוֹת. הָעֲבוֹדָה הָיְתָה קָשָׁה מְאוֹד, בַּשֶּׁמֶשׁ הַלּוֹהֶטֶת, לְלֹא מְנוּחָה.'},
+  {t:'משה בתיבה', ico:'🧺',
+   p:'פרעה גזר להרוג כל ילד יהודי זכר. אמא של משה הסתירה אותו בתיבת גומא בנהר הנילוס. בת פרעה מצאה אותו, אהבה אותו, ואמצה אותו לבנה.',
+   s:'פַּרְעֹה גָּזַר לַהֲרוֹג כֹּל יֶלֶד יְהוּדִי זָכָר. אִמָּא שֶׁל מֹשֶׁה הִסְתִּירָה אוֹתוֹ בְּתֵבַת גֹּמֶא בְּנַהַר הַנִּילוּס. בַּת פַּרְעֹה מָצְאָה אוֹתוֹ, אָהֲבָה אוֹתוֹ, וְאִמְּצָה אוֹתוֹ לְבִנָּהּ.'},
+  {t:'הסנה הבוער', ico:'🔥',
+   p:'כשמשה גדל ורעה צאן, הוא ראה שיח קוצני שבוער באש, אבל לא נשרף. מתוך הסנה הבוער דיבר אליו האל, ואמר לו: לך אל פרעה והוצא את עמי ממצרים.',
+   s:'כְּשֶׁמֹּשֶׁה גָּדַל וְרָעָה צֹאן, הוּא רָאָה שִׂיחַ קוֹצָנִי שֶׁבּוֹעֵר בָּאֵשׁ, אֲבָל לֹא נִשְׂרַף. מִתּוֹךְ הַסְּנֶה הַבּוֹעֵר דִּבֵּר אֵלָיו הָאֵל, וְאָמַר לוֹ: לֵךְ אֶל פַּרְעֹה וְהוֹצֵא אֶת עַמִּי מִמִּצְרַיִם.'},
+  {t:'יציאת מצרים', ico:'🌅',
+   p:'אחרי עשר המכות, פרעה הסכים לשחרר את עם ישראל. הם יצאו בחיפזון גדול, כל כך מהר שהלחם לא הספיק להחמיץ. זו הסיבה שאנחנו אוכלים מצה בפסח.',
+   s:'אַחֲרֵי עֶשֶׂר הַמַּכּוֹת, פַּרְעֹה הִסְכִּים לְשַׁחְרֵר אֶת עַם יִשְׂרָאֵל. הֵם יָצְאוּ בְּחִפָּזוֹן גָּדוֹל, כֹּל כָּךְ מַהֵר שֶׁהַלֶּחֶם לֹא הִסְפִּיק לְהַחְמִיץ. זוֹ הַסִּבָּה שֶׁאֲנַחְנוּ אוֹכְלִים מַצָּה בְּפֶסַח.'},
+  {t:'קריעת ים סוף', ico:'🌊',
+   p:'כשעם ישראל הגיע לים סוף, פרעה שינה את דעתו ושלח חיילים לרדוף אחריהם. משה פשט את ידו, והים נקרע לשניים. ישראל עברו ביבשה, והמצרים נטבעו.',
+   s:'כְּשֶׁעַם יִשְׂרָאֵל הִגִּיעַ לְיַם סוּף, פַּרְעֹה שִׁינָּה אֶת דַּעְתּוֹ וְשָׁלַח חַיָּלִים לִרְדֹּף אַחֲרֵיהֶם. מֹשֶׁה פָּשַׁט אֶת יָדוֹ, וְהַיָּם נִקְרַע לִשְׁנַיִם. יִשְׂרָאֵל עָבְרוּ בַּיַּבָּשָׁה, וְהַמִּצְרִים נִטְבְּעוּ.'}
+];
+
+const PLAGUES = [
+  {n:1, name:'דם',           ico:'🩸', desc:'מי הנילוס הפכו לדם אדום',              s:'מַכָּה רִאשׁוֹנָה: דָּם. מֵי הַנִּילוּס הָפְכוּ לְדָם אָדֹם.'},
+  {n:2, name:'צפרדע',        ico:'🐸', desc:'צפרדעים קפצו לכל מקום, גם לבתים',     s:'מַכָּה שְׁנִיָּה: צְפַרְדֵּעַ. צְפַרְדְּעִים קָפְצוּ לְכֹל מָקוֹם, גַּם לַבָּתִּים.'},
+  {n:3, name:'כינים',        ico:'🦟', desc:'כינים קטנות בכל אדם ובהמה',           s:'מַכָּה שְׁלִישִׁית: כִּנִּים. כִּנִּים קְטַנּוֹת בְּכֹל אָדָם וּבְהֵמָה.'},
+  {n:4, name:'ערוב',         ico:'🦁', desc:'חיות שונות פרצו לבתי המצרים',         s:'מַכָּה רְבִיעִית: עָרוֹב. חַיּוֹת שׁוֹנוֹת פָּרְצוּ לְבָתֵּי הַמִּצְרִים.'},
+  {n:5, name:'דבר',          ico:'🐄', desc:'מחלה קשה שפגעה בבעלי החיים',          s:'מַכָּה חֲמִישִׁית: דֶּבֶר. מַחֲלָה קָשָׁה שֶׁפָּגְעָה בִּבְעֲלֵי הַחַיִּים.'},
+  {n:6, name:'שחין',         ico:'🤒', desc:'פצעים כואבים על עורם של המצרים',      s:'מַכָּה שִׁשִּׁית: שְׁחִין. פְּצָעִים כּוֹאֲבִים עַל עוֹרָם שֶׁל הַמִּצְרִים.'},
+  {n:7, name:'ברד',          ico:'🌨️', desc:'ברד כבד עם אש ובזק',                  s:'מַכָּה שְׁבִיעִית: בָּרָד. בָּרָד כָּבֵד עִם אֵשׁ וּבָזָק.'},
+  {n:8, name:'ארבה',         ico:'🦗', desc:'מיליוני ארבה אכלו את כל הצמחים',     s:'מַכָּה שְׁמִינִית: אַרְבֶּה. מִילְיוֹנֵי אַרְבֶּה אָכְלוּ אֶת כֹּל הַצְּמָחִים.'},
+  {n:9, name:'חושך',         ico:'🌑', desc:'שלושה ימים של חושך מוחלט',            s:'מַכָּה תְּשִׁיעִית: חֹשֶׁךְ. שְׁלוֹשָׁה יָמִים שֶׁל חֹשֶׁךְ מֻחְלָט.'},
+  {n:10, name:'מכת בכורות', ico:'💔', desc:'המכה הקשה ביותר על מצרים',           s:'מַכָּה עֲשִׂירִית: מַכַּת בְּכוֹרוֹת. הַמַּכָּה הַקָּשָׁה בְּיוֹתֵר עַל מִצְרַיִם.'}
+];
+
+const SEDER = [
+  {name:'מצה',      ico:'🫓', c:'#e9c46a', desc:'לחם שטוח שאפינו בחיפזון. מזכיר שלא היה זמן לחכות שהלחם יתפח.',          s:'מַצָּה. לֶחֶם שָׁטוּחַ שֶׁאָפִינוּ בְּחִפָּזוֹן. מַזְכִּיר שֶׁלֹּא הָיָה זְמַן לְחַכּוֹת שֶׁהַלֶּחֶם יִתְפַּח.'},
+  {name:'מרור',     ico:'🌿', c:'#2d6a4f', desc:'עשב מר כמו חזרת. מזכיר לנו את מרירות העבדות במצרים.',                   s:'מָרוֹר. עֵשֶׂב מַר כְּמוֹ חֲזֶרֶת. מַזְכִּיר לָנוּ אֶת מְרִירוּת הָעַבְדוּת בְּמִצְרַיִם.'},
+  {name:'כרפס',     ico:'🥬', c:'#2d6a4f', desc:'ירק טרי שמטבילים במים ומלח. מסמל את האביב.',                             s:'כַּרְפַּס. יֶרֶק טָרִי שֶׁמַּטְבִּילִים בְּמַיִם וּמֶלַח. מְסַמֵּל אֶת הָאָבִיב.'},
+  {name:'חרוסת',    ico:'🍑', c:'#c06c2c', desc:'תפוחים, אגוזים ויין. נראה כמו חומר הבניין שהיהודים עבדו איתו.',          s:'חֲרוֹסֶת. תַּפּוּחִים, אֱגוֹזִים וְיַיִן. נִרְאֶה כְּמוֹ חֹמֶר הַבִּנְיָן שֶׁהַיְּהוּדִים עָבְדוּ אִתּוֹ.'},
+  {name:'ביצה',     ico:'🥚', c:'#e9c46a', desc:'ביצה קשה המסמלת את החיים ואת הקורבן בבית המקדש.',                      s:'בֵּיצָה קָשָׁה הַמְסַמֶּלֶת אֶת הַחַיִּים וְאֶת הַקָּרְבָּן בְּבֵית הַמִּקְדָּשׁ.'},
+  {name:'זרוע',     ico:'🍗', c:'#c06c2c', desc:'עצם של כבש. מזכירה את קורבן הפסח שהקריבו בני ישראל.',                   s:'זְרוֹעַ. עֶצֶם שֶׁל כֶּבֶשׂ. מַזְכִּירָה אֶת קָרְבַּן הַפֶּסַח שֶׁהִקְרִיבוּ בְּנֵי יִשְׂרָאֵל.'},
+  {name:'כוס יין',  ico:'🍷', c:'#722f37', desc:'שותים ארבע כוסות יין בסדר פסח. כל כוס מסמלת הבטחה.',                   s:'כּוֹס יַיִן. שׁוֹתִים אַרְבַּע כּוֹסוֹת יַיִן בְּסֵדֶר פֶּסַח. כֹּל כּוֹס מְסַמֶּלֶת הַבְטָחָה.'},
+  {name:'אפיקומן',  ico:'🫓', c:'#e9c46a', desc:'חתיכת מצה שמסתירים. הילדים מחפשים אותה ומקבלים מתנה.',                 s:'אֲפִיקוֹמָן. חֲתִיכַת מַצָּה שֶׁמַּסְתִּירִים. הַיְּלָדִים מְחַפְּשִׂים אוֹתָהּ וּמְקַבְּלִים מַתָּנָה.'},
+  {name:'כוס אליהו',ico:'🍷', c:'#722f37', desc:'כוס יין לנביא אליהו. פותחים את הדלת לקראתו בסדר.',                     s:'כּוֹס אֵלִיָּהוּ. כּוֹס יַיִן לַנָּבִיא אֵלִיָּהוּ. פּוֹתְחִים אֶת הַדֶּלֶת לִקְרָאתוֹ בַּסֵּדֶר.'}
+];
+
+const QUIZ = [
+  {q:'כמה מכות היו במצרים?',          ico:'🐸', opts:['שבע','עשר','שתים עשרה','חמש'], a:1, s:'כַּמָּה מַכּוֹת הָיוּ בְּמִצְרַיִם?'},
+  {q:'מי הוציא את עם ישראל ממצרים?', ico:'🌟', opts:['יוסף','אברהם','משה','אהרון'],   a:2, s:'מִי הוֹצִיא אֶת עַם יִשְׂרָאֵל מִמִּצְרַיִם?'},
+  {q:'למה אוכלים מצה בפסח?',          ico:'🫓', opts:['כי טעים','כי לא היה זמן ללחם להחמיץ','כי חמץ יקר','כי פרעה אהב מצה'], a:1, s:'לָמָּה אוֹכְלִים מַצָּה בְּפֶסַח?'},
+  {q:'מה קרה בקריעת ים סוף?',         ico:'🌊', opts:['הים קפא','הים נקרע לשניים','בנו גשר','עפו מעל הים'], a:1, s:'מַה קָּרָה בִּקְרִיעַת יַם סוּף?'},
+  {q:'מה שמו של מלך מצרים?',          ico:'👑', opts:['פרעה','קיסר','שלמה','נמרוד'],   a:0, s:'מַה שְּׁמוֹ שֶׁל מֶלֶךְ מִצְרַיִם?'},
+  {q:'מה הוא האפיקומן?',              ico:'🎭', opts:['שיר פסח','מצה שמסתירים','כוס יין','ירק מר'], a:1, s:'מַה הוּא הָאֲפִיקוֹמָן?'},
+  {q:'כמה כוסות יין שותים בסדר?',     ico:'🍷', opts:['שתיים','שלוש','ארבע','חמש'],    a:2, s:'כַּמָּה כּוֹסוֹת יַיִן שׁוֹתִים בַּסֵּדֶר?'},
+  {q:'מה הוא המרור?',                 ico:'🌿', opts:['עשב מתוק','עשב מר','לחם שטוח','בשר כבש'], a:1, s:'מַה הוּא הַמָּרוֹר?'}
+];
+
+const SONGS = [
+  {title:'מה נשתנה',
+   lyrics:'מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה מִכֹּל הַלֵּילוֹת?\nשֶׁבְּכֹל הַלֵּילוֹת אָנוּ אוֹכְלִין חָמֵץ וּמַצָּה\nהַלַּיְלָה הַזֶּה — כֻּלּוֹ מַצָּה',
+   s:'מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה מִכֹּל הַלֵּילוֹת? שֶׁבְּכֹל הַלֵּילוֹת אָנוּ אוֹכְלִין חָמֵץ וּמַצָּה. הַלַּיְלָה הַזֶּה כֻּלּוֹ מַצָּה.',
+   desc:'השאלות שהילדים שואלים בסדר פסח'},
+  {title:'דיינו',
+   lyrics:'אִלּוּ הוֹצִיאָנוּ מִמִּצְרַיִם — דַּיֵּנוּ!\nאִלּוּ נָתַן לָנוּ אֶת הַשַׁבָּת — דַּיֵּנוּ!\nדַּי דַּיֵּנוּ, דַּי דַּיֵּנוּ!',
+   s:'אִלּוּ הוֹצִיאָנוּ מִמִּצְרַיִם, דַּיֵּנוּ! אִלּוּ נָתַן לָנוּ אֶת הַשַּׁבָּת, דַּיֵּנוּ! דַּי דַּיֵּנוּ, דַּי דַּיֵּנוּ!',
+   desc:'שיר תודה על כל הניסים'},
+  {title:'חד גדיא',
+   lyrics:'חַד גַּדְיָא, חַד גַּדְיָא\nדְּזַבִּין אַבָּא בִּתְרֵי זוּזֵי\nחַד גַּדְיָא, חַד גַּדְיָא',
+   s:'חַד גַּדְיָא, חַד גַּדְיָא. דְּזַבִּין אַבָּא בִּתְרֵי זוּזֵי. חַד גַּדְיָא, חַד גַּדְיָא.',
+   desc:'שיר מצחיק בסוף ההגדה'}
+];
+
+const HUNT = [{ico:'🫓',t:true},{ico:'🍷',t:false},{ico:'🌿',t:false},{ico:'🥚',t:false},{ico:'🍑',t:false},{ico:'🍗',t:false},{ico:'🧅',t:false}];
+
+function rStory(body) {
+  STORY.forEach((item,i) => {
+    const id='sb'+i, c=document.createElement('div');
+    c.className='scard'; c.style.animationDelay=(i*.07)+'s';
+    c.innerHTML=`<h3>${item.t}</h3><span class="big-ico">${item.ico}</span><p>${item.p}</p><button class="spk idle" id="${id}" onclick="speak(STORY[${i}].s,'${id}')">🔊 האזן</button>`;
+    body.appendChild(c);
+  });
+}
+
+function rPlagues(body) {
+  const h=document.createElement('p'); h.className='hint'; h.textContent='👆 לחץ על כל מכה לגלות אותה'; body.appendChild(h);
+  const g=document.createElement('div'); g.className='pgrid';
+  PLAGUES.forEach((p,i) => {
+    const c=document.createElement('div'); c.className='pcard';
+    c.innerHTML=`<span class="pnum">מכה ${p.n}</span><span class="pico">${p.ico}</span><div class="pname">${p.name}</div><div class="pdesc">${p.desc}</div>`;
+    c.onclick=ev=>{const was=c.classList.contains('open');c.classList.toggle('open');blip(i);sparkle(ev.clientX,ev.clientY,p.ico);if(!was)speak(p.s,null)};
+    g.appendChild(c);
+  });
+  body.appendChild(g);
+}
+
+function rSeder(body) {
+  const h=document.createElement('p'); h.className='hint'; h.textContent='👆 לחץ על כל פריט לפרטים'; body.appendChild(h);
+  const g=document.createElement('div'); g.className='sgrid';
+  SEDER.forEach(item => {
+    const c=document.createElement('div'); c.className='sitem'; c.style.borderColor=item.c;
+    c.innerHTML=`<span class="sico">${item.ico}</span><div class="sname">${item.name}</div>`;
+    c.onclick=()=>{window._sederSpeak=item.s;document.getElementById('spIco').textContent=item.ico;document.getElementById('spTitle').textContent=item.name;document.getElementById('spDesc').textContent=item.desc;setBtnState(document.getElementById('spBtn'),'idle');document.getElementById('sederPop').classList.add('open');tone(523,.18)};
+    g.appendChild(c);
+  });
+  body.appendChild(g);
+}
+
+let qi=0, qs=0, qans=false;
+function rQuiz(body){qi=0;qs=0;showQ(body)}
+function showQ(body) {
+  body.innerHTML='';
+  if(qi>=QUIZ.length){endQuiz(body);return}
+  const q=QUIZ[qi], pct=Math.round(qi/QUIZ.length*100);
+  const box=document.createElement('div'); box.className='qbox';
+  box.innerHTML=`<div class="qscore">שאלה ${qi+1} מתוך ${QUIZ.length} | ניקוד: ${qs}</div><div class="qpbar"><div class="qpfill" style="width:${pct}%"></div></div><span class="qico">${q.ico}</span><div class="qqtext">${q.q}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="ansQ(${i},${q.a})">${o}</button>`).join('')}</div><div class="fb" id="fb"></div><button class="next-btn" id="nxt" onclick="qi++;showQ(document.getElementById('cbody'))">${qi<QUIZ.length-1?'שאלה הבאה ▶':'לתוצאות 🏆'}</button>`;
+  body.appendChild(box); qans=false;
+  speak(q.s, null);
+}
+function ansQ(chosen,correct) {
+  if(qans)return; qans=true;
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.classList.add('dis');if(i===correct)b.classList.add('right');else if(i===chosen)b.classList.add('wrong')});
+  const fb=document.getElementById('fb'); fb.classList.add('show');
+  if(chosen===correct){qs++;fb.textContent='✅ כל הכבוד! תשובה נכונה! 🎉';fb.classList.add('good');yay();sparkle(window.innerWidth/2,window.innerHeight/3,'⭐');speak('כֹּל הַכָּבוֹד! תְּשׁוּבָה נְכוֹנָה!',null)}
+  else{fb.textContent='❌ לא נכון. התשובה: '+QUIZ[qi].opts[correct];fb.classList.add('bad');boo();speak('לֹא נָכוֹן. הַתְּשׁוּבָה הַנְּכוֹנָה: '+QUIZ[qi].opts[correct],null)}
+  document.getElementById('nxt').classList.add('show');
+}
+function endQuiz(body) {
+  const stars=qs>=7?'⭐⭐⭐':qs>=5?'⭐⭐':'⭐', msg=qs>=7?'מדהים! אתה מומחה פסח!':qs>=5?'יופי! כמעט מושלם!':'כל הכבוד על הניסיון!';
+  body.innerHTML=`<div class="qbox" style="text-align:center"><div style="font-size:64px">🏆</div><div style="font-size:26px;font-weight:900;color:var(--navy);margin:1rem 0 .4rem">${msg}</div><div style="font-size:22px;margin-bottom:.5rem">${stars}</div><div style="font-size:18px;color:#555">ענית נכון על ${qs} מתוך ${QUIZ.length}</div><button class="reset-btn" onclick="rQuiz(document.getElementById('cbody'))">🔄 שחק שוב</button></div>`;
+  yay();
+  speak(qs>=7?'מַדְהִים! אַתָּה מֻמְחֶה פֶּסַח!':qs>=5?'יֹפִי! כִּמְעַט מֻשְׁלָם!':'כֹּל הַכָּבוֹד עַל הַנִּיסָיוֹן!', null);
+  [0,1,2,3,4].forEach(i=>setTimeout(()=>sparkle(Math.random()*window.innerWidth,150+Math.random()*150,['🌟','✨','🎉'][i%3]),i*180));
+}
+
+let curSong=0;
+function rSong(body) {
+  const s=SONGS[curSong], id='sngBtn';
+  body.innerHTML=`<div class="songbox"><div class="song-tabs">${SONGS.map((sg,i)=>`<button class="song-tab${i===curSong?' active':''}" onclick="stopAudio();curSong=${i};rSong(document.getElementById('cbody'))">${sg.title}</button>`).join('')}</div><div class="song-title">${s.title}</div><div class="song-lyrics">${s.lyrics}</div><div class="song-desc">${s.desc}</div><div class="song-btns"><button class="spk idle" id="${id}" onclick="speak(SONGS[curSong].s,'${id}')">🎵 האזן לשיר</button><button class="clap-btn" id="clapBtn" onclick="doClap();this.classList.add('clapping');setTimeout(()=>this.classList.remove('clapping'),300)">👏 מחא כפיים</button></div></div>`;
+}
+
+function rHunt(body) {
+  body.innerHTML=`<p class="hint">👆 לחץ על הפריטים למצוא את המצה הנסתרת</p>`;
+  const sd=document.createElement('div'); sd.className='hunt-score'; sd.textContent='🔍 חפש את האפיקומן!'; body.appendChild(sd);
+  const area=document.createElement('div'); area.className='hunt-area';
+  const msg=document.createElement('div'); msg.className='hunt-msg';
+  const items=[...HUNT].sort(()=>Math.random()-.5);
+  if(!items.some(i=>i.t)) items[0]=HUNT[0];
+  const placed=[];
+  items.forEach(item=>{
+    let x,y,ok,tries=0;
+    do{x=5+Math.random()*80;y=5+Math.random()*80;ok=placed.every(p=>Math.abs(p.x-x)>13||Math.abs(p.y-y)>13)}while(!ok&&++tries<60);
+    placed.push({x,y});
+    const el=document.createElement('div'); el.className='hunt-obj'; el.textContent=item.ico; el.style.left=x+'%'; el.style.top=y+'%';
+    el.onclick=ev=>{
+      if(el.dataset.done)return; el.dataset.done='1';
+      sparkle(ev.clientX,ev.clientY,item.ico);
+      if(item.t){yay();el.style.filter='drop-shadow(0 0 10px gold)';el.style.transform='scale(1.6)';sd.textContent='🎉 מצאת את האפיקומן!';msg.textContent='🥳 כל הכבוד! עכשיו תוכל לבקש מתנה מאבא ואמא!';msg.classList.add('show');speak('כֹּל הַכָּבוֹד! מָצָאתָ אֶת הָאֲפִיקוֹמָן! עַכְשָׁיו תּוּכַל לְבַקֵּשׁ מַתָּנָה!',null)}
+      else{tone(300,.15,'triangle');el.style.opacity='.25';el.style.transform='scale(.75)'}
+    };
+    area.appendChild(el);
+  });
+  body.appendChild(area); body.appendChild(msg);
+  const rb=document.createElement('button'); rb.className='reset-btn'; rb.textContent='🔄 שחק שוב'; rb.onclick=()=>{body.innerHTML='';rHunt(body)}; body.appendChild(rb);
+}
+</script>
+</body>
+</html>
